@@ -121,6 +121,21 @@ the recommended way is
 git pull origin main
 ```
 which pulls from the remote (`origin`) and merges into your `feature_branch`.¹
+If there are no merge conflicts the merge-commit will be automatically created.
+If, however, there are merge conflicts, `git` will tell you, you have to manually resolve them and then explicitly commit the changes.
+The command
+```bash
+git diff --name-only --diff-filter=U --relative
+```
+shows you all files with a merge conflict, which you can handily combine with your text-editor of choice such as:
+```bash
+vi `git diff --name-only --diff-filter=U --relative`
+```
+In this files search for `>>>>>>>>>>` and you will see both possible versions of the conflict,
+which you have to manually combine, or decide on one.
+Note, there are also many GUI programs available to help you with resolving merge conflicts.
+
+If everything is resolved, just `git add` the files and `git commit` them.
 
 
 ***
