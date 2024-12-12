@@ -147,8 +147,15 @@ Note that we anyway squash commits, so the history of `main` will be linear.
 
 
 # Pre-commit Hook
+
 Run
 ```
 git config --local core.hooksPath .githooks/
 ```
 in your local `quemb` git directory to activate the pre-commit hook.
+Then whenever you commit, this will run fast sanity checks such as the test for trailing white space and if `ruff` complains about anything.¹
+
+***
+
+¹ In the rare case that you want to consciously ignore this check upon commiting just pass `--no-verify` to `git commit`.
+This is not recommended and sooner or later you will have to adhere to all these checks when doing a pull request to merge into `main`.
