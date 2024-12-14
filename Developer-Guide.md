@@ -7,10 +7,11 @@ First, some key Git terms:
 * `remote` repository refers to the version of the code up on Github.
 * `main` is the main branch of our code. This is the working, reliable version with the well-tested features
 * `feature_branches` are the in-progress branches which are home to changes that you and others make. Everytime you want to change or add something to the code, make a new branch! These are deleted when your changes are finished and merged back with the main branch. As you may notice from the name, each feature branch should aim to add one feature (or fix) at a time.
-
-For QuEmb, Github is our provider for _remote_ repository. In addition to providing this remote space, Github has functionalities and tools we use to facilitate collaborative code development.
 * `issues` are raised when you run into a problem. Try to be as specific as possible when logging any problems you see!
 * and more... (rebase, diff, stash, tags/versions, linters, and more...)
+
+
+For QuEmb, Github is our provider for _remote_ repository. In addition to providing this remote space, Github has functionalities and tools we use to facilitate collaborative code development.
 
 
 Now, let's set up a _local_ copy of QuEmb in your local directory!
