@@ -21,7 +21,7 @@ Now, let's set up a _local_ copy of QuEmb in your local directory!
 In order to set up a copy of the QuEmb repository in your machine, we `clone` the repository. In your development environment, use:
 
 ```bash
-git clone git://github.com/troyvvgroup/quemb.git
+git clone git@github.com:troyvvgroup/quemb.git
 ```
 
 This will prepare a _local_ repository in the current directory.
