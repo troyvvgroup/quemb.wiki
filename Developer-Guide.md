@@ -171,13 +171,3 @@ which you have to manually combine, or decide on one.
 Note, there are also many GUI programs available to help you with resolving merge conflicts.
 
 If everything is resolved, just `git add` the files and `git commit` them.
-
-
-***
-
-¹ If you know `git` and know what you are doing you can also do a `git rebase`.
-Note that we anyway squash commits, so the history of `main` will be linear.
-
-
-
-
