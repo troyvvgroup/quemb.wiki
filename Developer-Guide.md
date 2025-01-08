@@ -171,3 +171,75 @@ which you have to manually combine, or decide on one.
 Note, there are also many GUI programs available to help you with resolving merge conflicts.
 
 If everything is resolved, just `git add` the files and `git commit` them.
+
+# Intro Linting, etc.: How do we check our code?
+
+We use ruff, pytest, and mypy in different ways to test our code. First, to reiterate from above, make sure to install the pre-commit Github hook on install, which will do some checks before allowing you to push to Github:
+
+```bash
+git config --local core.hooksPath .githooks/
+```
+activate the pre-commit hook.
+
+## ruff
+
+We use the linter, `ruff`, to find mistakes and simplify our python code. This allows us to also follow and enforce (roughly) the same style formatting. `ruff` helps us avoid keywords that go nowhere, import unneccessary code, and more. To use `ruff` on your local machine, simply install:
+
+```bash
+pip install ruff
+```
+
+and run: 
+
+```bash
+ruff check <file or directory>
+```
+
+`ruff check --fix` will change some issues that come up. Others can be changed manually.
+
+## pytest
+
+We have a number of tests written in `src/tests`, designed to test different parts of the code. We require these to still run correctly before committing new code, and we encourage adding them while writing new code features. 
+
+You can use `pytest` on your machine by installing:
+
+```bash
+pip install pytest
+```
+
+and running:
+
+```bash
+pytest <python script or directory>
+```
+
+
+## mypy
+
+We further have started using `mypy` as an additional typing and error-finding tool. Install:
+
+```bash
+pip install mypy
+```
+
+and make sure you have all of the requirements: 
+
+```bash
+pip install -r tests/static_analysis_requirements.txt
+```
+
+Running:
+
+```bash
+mypy <file or directory>
+```
+
+will run `mypy` checks and raise warnings or errors. Adding detailed typing, ala `mypy`, is not required in the code, but can be a useful tool.
+
+**Useful bit of code:** If you run into issues running `mypy` on your local computer, you can try:
+
+```bash
+git clean -x -d -f --dry-run
+``` 
+
+to remove the cached files locally that could be causing issues. `--dry-run` lists which files would be removed without making any changes. Removing that flag and running `git clean -x -d -f` removes those cached files.
