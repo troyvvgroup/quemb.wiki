@@ -189,13 +189,18 @@ We use the linter, `ruff`, to find mistakes and simplify our python code. This a
 pip install ruff
 ```
 
-and run: 
+To re-format the code in a uniform style, type:
+```bash
+ruff format <file or directory>
+```
 
+to perform the static code-analysis run:
 ```bash
 ruff check <file or directory>
 ```
 
-`ruff check --fix` will change some issues that come up. Others can be changed manually.
+`ruff check --fix` will change those issues that can be **safely** fixed automatically.
+The remaining issues have to be corrected manually.
 
 ## pytest
 
