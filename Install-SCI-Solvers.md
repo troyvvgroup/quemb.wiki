@@ -14,6 +14,7 @@ make -j
 ```
 
 IF you are using an Intel compiler, use `make -f Makefile.intel -j`.
+Notes for our MIT cluster: best chance for success: do not use Intel to compile this! Instead, load the appropriate module `module load openmpi/3.1.6_gnu`, choosing your preferred version
 
 This should fully install SHCI.
 
@@ -28,22 +29,16 @@ git clone https://github.com/pyscf/cornell-shci /path/to/software/loc/
 
 and make sure that the PYSCF_EXT_PATH is set:
 ```
-echo 'export PYSCF_EXT_PATH=/path/to/software/loc:$PYSCF_EXT_PATH' >> ~/.bashrc
+echo 'export PYSCF_EXT_PATH=/path/to/software/loc/cornell-shci:$PYSCF_EXT_PATH' >> ~/.bashrc
 ```
 
-by adding the path to `cornell-shci` is in your `~/.bashrc`. 
+by adding the path to `cornell-shci` in your `~/.bashrc`. 
 
-You then must build `cornell-shci`, which is not described on this page, to actually use the software. To do so, I will give a modified version of the `SHCISCF` installation guide. (https://github.com/pyscf/shciscf?tab=readme-ov-file)
 
 ```
 cd /path/to/software/loc/cornell-shci
-C_INCLUDE_PATH=$C_INCLUDE_PATH:/path_to_pyscf/pyscf/pyscf/lib/build/ python -m pip install .
 cp pyscf/cornell_shci/settings.py.example pyscf/cornell_shci/settings.py 
 ```
 
 In the last settings step, provide the path to `SHCI`, which was installed in Pt. 1.
 This should build and allow for you to use `cornell-shci`, interfaced with `PySCF`, as a `QuEmb` SCI solver!
-
-
-
-
