@@ -26,6 +26,8 @@ git clone git@github.com:troyvvgroup/quemb.git
 
 This will prepare a _local_ repository in the current directory.
 
+If you get an "Could not read from remote repository" error, make sure to add your SSH keys to your GitHub account to allow passwordless login (see this guide: https://github.com/user-attachments/assets/f6a7578b-2a58-4fcd-ae3c-f5ee93a1e9b9).
+
 Now, before anything else, we should set up the pre-commit hook for the local repository. Run: 
 ```bash
 git config --local core.hooksPath .githooks/
