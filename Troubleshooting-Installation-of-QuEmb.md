@@ -6,5 +6,19 @@ When installing QuEmb on a Mac, you may run into issues because of the requireme
 
 ``Could NOT find OpenMP_CXX``
 
-The disagreement between Apple's default clang++ compiler and OpenMP is apparently common. There are likely multiple ways to get around it. I (Leah) have installed clang with `llvm`, as suggested by this page on [stack overflow](https://stackoverflow.com/questions/43555410/enable-openmp-support-in-clang-in-mac-os-x-sierra-mojave). I use `homebrew` to use install both `llvm` and `libomp`, then update my path such that this version of clang++ is the default (see the link above for details). This, alongside correctly using `Eigen` set up with `git submodule update --init --recursive`, works on my local computer. 
+The disagreement between Apple's default clang++ compiler and OpenMP is apparently common. There are likely multiple ways to get around it. I (Leah) have installed clang with `llvm`, as suggested by this page on [stack overflow](https://stackoverflow.com/questions/43555410/enable-openmp-support-in-clang-in-mac-os-x-sierra-mojave). I use `homebrew` to use install both `llvm` and `libomp`, then update my path such that this version of clang++ is the default (see the link above for details). This, alongside correctly using `Eigen` set up with `git submodule update --init --recursive`, works on my local computer.
+
+### How to install quemb on Engaging
+
+If you have never used Engaging before, visit the [OnDemand Portal](https://engaging-ood.mit.edu/) and log in with your MIT Kerberos credentials. This will automatically initiate account creation for the Engaging Cluster.
+
+In your terminal, log into Engaging with `ssh USERNAME@orcd-login001.mit.edu`
+
+Start an interactive session on a compute node `salloc -t 01:00:00 -p mit_normal`
+
+Git clone and pip install quemb
+
+You can test that quemb has installed correctly with `pip install pytest; cd tests; pytest test_chemfrag.py` or another test if you prefer
+
+Don't forget to `exit` to end the interactive job and release the node when done
 
