@@ -16,7 +16,11 @@ In your terminal, log into Engaging with `ssh USERNAME@orcd-login001.mit.edu`
 
 Start an interactive session on a compute node `salloc -t 01:00:00 -p mit_normal`
 
-Git clone and pip install quemb
+```
+git clone --recurse-submodules https://github.com/troyvvgroup/quemb
+cd quemb
+pip install -e .
+```
 
 You can test that quemb has installed correctly with `pip install pytest; cd tests; pytest test_chemfrag.py` or another test if you prefer
 
