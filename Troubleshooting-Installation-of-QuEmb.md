@@ -14,6 +14,13 @@ If you have never used Engaging before, visit the [OnDemand Portal](https://enga
 
 In your terminal, log into Engaging with `ssh USERNAME@orcd-login001.mit.edu`
 
+Install miniconda with
+
+```
+wget https://repo.anaconda.com/miniconda/Miniconda3-py312_25.9.1-3-Linux-x86_64.sh
+bash Miniconda3-py312_25.9.1-3-Linux-x86_64.sh
+```
+
 Start an interactive session on a compute node `salloc -t 01:00:00 -p mit_normal`
 
 ```
