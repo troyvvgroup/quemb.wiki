@@ -21,7 +21,7 @@ wget https://repo.anaconda.com/miniconda/Miniconda3-py312_25.9.1-3-Linux-x86_64.
 bash Miniconda3-py312_25.9.1-3-Linux-x86_64.sh
 ```
 
-Start an interactive session on a compute node `salloc -t 01:00:00 -p mit_normal`
+Install quemb with
 
 ```
 git clone --recurse-submodules https://github.com/troyvvgroup/quemb
@@ -30,6 +30,4 @@ pip install -e .
 ```
 
 You can test that quemb has installed correctly with `pip install pytest; cd tests; pytest test_chemfrag.py` or another test if you prefer
-
-Don't forget to `exit` to end the interactive job and release the node when done
 
